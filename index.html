@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Frontiers | Sentient Foundation</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --bg-soft:#101019;
+    --panel:#14141f;
+    --panel-2:#1a1a28;
+    --ink:#f4f4f8;
+    --muted:#a0a0b8;
+    --line:#26263a;
+    --accent:#6c5ce7;     /* sentient violet */
+    --accent-2:#00d4b3;   /* open-source teal */
+    --accent-soft:rgba(108,92,231,.14);
+    --radius:16px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .accent{color:var(--accent-2)}
+  .grad{background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(10,10,15,.72);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:inline-block;box-shadow:0 0 18px rgba(108,92,231,.5)}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;
+    padding:11px 20px;border-radius:10px;font-size:14px;border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(108,92,231,.4)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent-2);box-shadow:none}
+
+  /* hero */
+  header.hero{position:relative;overflow:hidden;padding:96px 0 72px}
+  header.hero::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(900px 480px at 70% -10%,rgba(108,92,231,.28),transparent 60%),
+               radial-gradient(700px 420px at 10% 10%,rgba(0,212,179,.16),transparent 55%);
+    pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--accent-2);border:1px solid var(--line);background:var(--panel);
+    padding:7px 14px;border-radius:999px;margin-bottom:24px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2)}
+  h1{font-size:clamp(40px,6vw,68px);line-height:1.04;margin:0 0 20px;letter-spacing:-1.5px;font-weight:800}
+  .sub{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:700px;margin:0 0 32px}
+  .tagline{font-style:italic;color:var(--accent-2);font-size:clamp(15px,2vw,19px);margin:-10px 0 26px;font-weight:600;letter-spacing:.2px}
+  .manifesto{margin-top:30px;padding:26px 30px;border-left:3px solid var(--accent-2);
+    background:linear-gradient(90deg,var(--accent-soft),transparent);border-radius:0 var(--radius) var(--radius) 0;
+    font-size:clamp(18px,2.4vw,24px);font-weight:600;line-height:1.45;letter-spacing:-.3px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .meta-row{display:flex;gap:30px;flex-wrap:wrap;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+  .meta b{display:block;font-size:26px;font-weight:800}
+  .meta span{color:var(--muted);font-size:13px}
+
+  /* sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .kicker{color:var(--accent-2);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 12px}
+  h2{font-size:clamp(28px,4vw,40px);margin:0 0 18px;letter-spacing:-.8px;font-weight:800}
+  .lead{color:var(--muted);font-size:18px;max-width:760px}
+
+  /* mission split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card.bad{border-color:#3a2330}
+  .card.bad .tag{color:#ff8197}
+  .card.good{border-color:#1f3a36;background:linear-gradient(180deg,rgba(0,212,179,.06),transparent)}
+  .card.good .tag{color:var(--accent-2)}
+  .tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:10px}
+
+  .edge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .edge{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .edge .ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+  .edge h3{margin:0 0 6px;font-size:16px}
+  .edge p{margin:0;color:var(--muted);font-size:14px}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step .n{font-size:13px;font-weight:800;color:var(--accent-2);letter-spacing:1px}
+  .step h3{margin:8px 0 6px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  /* funding */
+  .fund{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+  .fund .card{padding:30px}
+  .fund h3{font-size:22px;display:flex;align-items:center;gap:10px}
+  .fund ul{margin:14px 0 0;padding-left:0;list-style:none}
+  .fund li{color:var(--muted);font-size:15px;padding:8px 0 8px 26px;position:relative;border-top:1px solid var(--line)}
+  .fund li:first-child{border-top:none}
+  .fund li::before{content:"→";position:absolute;left:0;color:var(--accent-2)}
+
+  /* RFS */
+  .rfs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+  .rfs{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    transition:border-color .2s ease, transform .2s ease}
+  .rfs:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .rfs .num{font-size:12px;font-weight:800;color:var(--accent-2);letter-spacing:1.5px}
+  .rfs h3{margin:8px 0 4px;font-size:21px;letter-spacing:-.4px}
+  .rfs .by{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .rfs p{margin:0 0 12px;color:#cfcfe0;font-size:15px}
+  .rfs .ask{color:var(--accent-2);font-size:14px;font-weight:600}
+  .rfs .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-top:14px}
+
+  /* faq */
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 22px;margin-bottom:12px}
+  details summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--accent-2);font-size:22px;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:0 0 18px;font-size:15px}
+
+  /* cta band */
+  .cta-band{text-align:center;background:
+    radial-gradient(700px 300px at 50% 0%,rgba(108,92,231,.25),transparent 60%);
+    border:1px solid var(--line);border-radius:24px;padding:60px 30px;margin-top:10px}
+  .cta-band h2{margin-bottom:10px}
+  .cta-band p{color:var(--muted);max-width:560px;margin:0 auto 28px;font-size:17px}
+
+  footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+  .disc{margin-top:18px;font-size:12px;color:#6b6b85;max-width:760px}
+
+  @media(max-width:860px){
+    .split,.edge-grid,.steps,.fund,.rfs-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="logo"></span> Sentient&nbsp;Foundation</div>
+    <div class="nav-links">
+      <a href="#mission">Mission</a>
+      <a href="#how">How it works</a>
+      <a href="#funding">Funding</a>
+      <a href="#frontiers">Frontiers</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#apply" class="btn">Apply</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Open Frontiers · 2026</span>
+    <h1>Building intelligence<br>that dreams — <span class="grad">in the open.</span></h1>
+    <p class="tagline">Dreaming machines, designed in the open.</p>
+    <p class="sub">AGI will be the most important technology humanity ever builds. It cannot belong to a handful of closed labs. We're the nonprofit making sure it belongs to everyone — and we'll fund you to help build it. Build on <b>any open model</b>. Build on the <b>Sentient stack</b>, and you go even further.</p>
+    <div class="hero-cta">
+      <a href="#apply" class="btn">Apply for funding</a>
+      <a href="#frontiers" class="btn btn-ghost">See what we want built →</a>
+    </div>
+    <div class="meta-row">
+      <div class="meta"><b>Cash + SENT</b><span>Investment and tokens</span></div>
+      <div class="meta"><b>Open stack</b><span>No platform risk, ever</span></div>
+      <div class="meta"><b>Rolling</b><span>Apply anytime</span></div>
+      <div class="meta"><b>Global</b><span>Build from anywhere</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="wrap">
+    <p class="kicker">Our mission · why we exist</p>
+    <h2>Whoever controls AGI controls the future.<br>So no one should.</h2>
+    <p class="lead">AGI will be the most powerful technology in human history. Right now it's being locked inside a few closed labs — and that is the single most dangerous outcome for everyone else. The Sentient Foundation is the nonprofit global steward of the alternative: open-source AGI, ensuring openness, alignment, and the long-run victory of intelligence that belongs to all of humanity.</p>
+    <div class="manifesto">Just as Linux became the open backbone of the internet, open-source AGI will become the backbone of human progress. That future won't build itself — so we fund the founders who will.</div>
+
+    <div class="split">
+      <div class="card bad">
+        <span class="tag">Building on closed AI</span>
+        <h3>You're a tenant.</h3>
+        <p>Rented access to a model you can't see. Terms set by someone else. Your roadmap lives or dies by their next pricing email. The value you create flows back to them.</p>
+      </div>
+      <div class="card good">
+        <span class="tag">Building on Sentient</span>
+        <h3>You're an owner.</h3>
+        <p>Open weights you can run, inspect, and fork. Models that are community-owned and aligned in the open. And the more your product is used, the more of the network you earn.</p>
+      </div>
+    </div>
+
+    <div class="edge-grid">
+      <div class="edge">
+        <div class="ic">🔓</div>
+        <h3>Build on anything open</h3>
+        <p>Use any open model you like — that's the only rule. Build on the Sentient stack (Dobby, the ROMA agent framework, OML) and you go further: deeper support, ownership, no rug-pull.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">⚖️</div>
+        <h3>Neutral by design</h3>
+        <p>A nonprofit, not a competitor. We don't ship a closed product that one day eats your startup. Our only goal is more open AI in the world.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">🧪</div>
+        <h3>Frontier research</h3>
+        <p>Sentient Labs — founded by leading academics and researchers — works on reasoning, alignment, and multi-agent coordination alongside you.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">🪙</div>
+        <h3>You earn ownership</h3>
+        <p>Funded teams receive SENT, drawn from the community-incentive pool. Real usage of your product earns real stake in the network.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">🌍</div>
+        <h3>Aligned to humanity</h3>
+        <p>AI that's accountable to its users, not a boardroom. We back founders who want that future to win.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">🛡️</div>
+        <h3>Verifiable, not vibes</h3>
+        <p>Open weights and transparent governance mean your safety and alignment claims can be inspected — and trusted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">The program</p>
+    <h2>How it works</h2>
+    <p class="lead">A rolling, RFS-style program. Pick an idea below — or bring your own — build it on the open stack, and grow into ownership.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Apply</h3><p>Tell us the problem, who it helps, and how you'll build it on open AI. Reference an RFS area or pitch your own.</p></div>
+      <div class="step"><div class="n">02</div><h3>Get funded</h3><p>Selected teams receive upfront capital (investment or grant) plus a SENT allocation — your choice of structure.</p></div>
+      <div class="step"><div class="n">03</div><h3>Build in the open</h3><p>Ship on any open model. Build on the Sentient stack and get deeper support from Sentient Labs and the community.</p></div>
+      <div class="step"><div class="n">04</div><h3>Earn as you grow</h3><p>Verified, real-world usage unlocks additional SENT over time. The more value you create, the more you own.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section id="funding">
+  <div class="wrap">
+    <p class="kicker">What you get</p>
+    <h2>Capital and ownership — your call.</h2>
+    <p class="lead">Two ways to be backed, designed to fit whether you're a venture-scale company or a focused team shipping a public good.</p>
+    <div class="fund">
+      <div class="card">
+        <h3>💸 Investment or grant</h3>
+        <p style="color:var(--muted);margin:6px 0 0">Upfront, non-dilutive grants for public-goods builders, or standard investment for venture-scale companies.</p>
+        <ul>
+          <li>Money to build, hire, and ship — paid in stablecoin or fiat</li>
+          <li>Grants for open public-goods tools; investment for commercial scale</li>
+          <li>No forced token lock-up just to get started</li>
+          <li>Mentorship and intros across the Sentient ecosystem</li>
+        </ul>
+      </div>
+      <div class="card good">
+        <h3>🪙 SENT token allocation</h3>
+        <p style="color:var(--muted);margin:6px 0 0">Locked SENT from a supply share reserved for open-source builders, vesting as your product proves real usage.</p>
+        <ul>
+          <li>Allocation scales with verified, real-world usage — not promises</li>
+          <li>Locked and vesting, so you grow with the network long-term</li>
+          <li>Makes your team a true stakeholder in open AGI</li>
+          <li>Recurring: sustained impact earns continued allocations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLYWHEEL -->
+<section id="flywheel">
+  <div class="wrap">
+    <p class="kicker">Tokenomics · the flywheel</p>
+    <h2>Apps that help the world<br>make SENT scarcer.</h2>
+    <p class="lead">A portion of the total SENT supply is reserved for open-source builders — not insiders. It exists to grow the open ecosystem, and it pays out as real products ship and get used. Then something rarer kicks in: impact reduces supply.</p>
+    <div class="edge-grid">
+      <div class="edge">
+        <div class="ic">🎁</div>
+        <h3>1 · Reserved for builders</h3>
+        <p>A dedicated share of total SENT supply is set aside to fund open-source builders. Capital that exists to back the people growing open AI — released as products ship, not handed to insiders.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">📈</div>
+        <h3>2 · Usage earns ownership</h3>
+        <p>Funded apps earn locked, vesting SENT in proportion to verified, real-world usage. Impact — not promises or pitch decks — is what pays, and what keeps paying.</p>
+      </div>
+      <div class="edge">
+        <div class="ic">🔥</div>
+        <h3>3 · Impact burns supply</h3>
+        <p>As funded apps are used to help the world, a portion of SENT is permanently burned. Every meaningful use makes the token scarcer — tying the value of the whole network directly to real-world impact, not speculation.</p>
+      </div>
+    </div>
+    <div class="manifesto">More open apps → more real usage → more supply burned and more builders rewarded → a stronger network that funds the next wave. Every app that helps the world makes the whole ecosystem more valuable for everyone in it.</div>
+  </div>
+</section>
+
+<!-- FRONTIERS -->
+<section id="frontiers">
+  <div class="wrap">
+    <p class="kicker">Open Frontiers</p>
+    <h2>What we'd love to see built.</h2>
+    <p class="lead">These are ideas we believe open, neutral, community-owned AI is uniquely positioned to win. Build them on any open model — and on the Sentient stack, even better. You don't have to pick from this list; if one excites you, take it as a signal to dive in.</p>
+
+    <div class="rfs-grid">
+
+      <div class="rfs">
+        <div class="num">FRONTIER 01</div>
+        <h3>Loyal AI apps</h3>
+        <div class="by">Consumer · agents</div>
+        <p>Closed assistants answer to the company that built them. We want apps powered by models that answer to <em>you</em> — a personal AI that holds your data locally, takes your side, and can't be quietly re-tuned to serve an advertiser. Build the assistant people actually trust.</p>
+        <div class="ask">If you're building AI that's loyal to its user, we want to talk.</div>
+        <span class="pill">Open weights · privacy</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 02</div>
+        <h3>The open agent stack</h3>
+        <div class="by">By Sentient Labs · infra</div>
+        <p>Agents are becoming the next users of the internet. They loop, branch, call tools, and coordinate. Most of that runs on closed orchestration nobody can audit. Build the open infrastructure — on top of ROMA — for multi-agent systems that anyone can run, inspect, and extend.</p>
+        <div class="ask">If you're building open agent infrastructure, apply.</div>
+        <span class="pill">ROMA · multi-agent</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 03</div>
+        <h3>Verifiable alignment & safety tools</h3>
+        <div class="by">By Sentient Labs · safety</div>
+        <p>Alignment behind closed doors is a promise. Alignment in the open is a proof. We want tooling that lets anyone test, red-team, audit, and reproduce a model's safety behavior — evals, interpretability, guardrails — built to be inspected, not taken on faith.</p>
+        <div class="ask">If you make AI safety verifiable, we'd love to hear from you.</div>
+        <span class="pill">Alignment · open evals</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 04</div>
+        <h3>AI for the next billion</h3>
+        <div class="by">Global · access</div>
+        <p>Frontier AI speaks a handful of rich languages and assumes a fast connection. Billions are left out. Build sovereign, local-language, low-bandwidth AI — tutors, health guides, civic tools — that communities can run and govern themselves, on open models that don't phone home.</p>
+        <div class="ask">If you're bringing open AI to the underserved, apply.</div>
+        <span class="pill">Local-language · sovereign</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 05</div>
+        <h3>Own-your-model monetization</h3>
+        <div class="by">OML · economy</div>
+        <p>Today, if you open-source a model, you can't easily get paid for it. OML — Open, Monetizable, Loyal — changes that. Build the rails: marketplaces, licensing, fingerprinting, and payment flows that let creators release open models <em>and</em> earn from every use.</p>
+        <div class="ask">If you're building the open-model economy, we want to talk.</div>
+        <span class="pill">OML · monetization</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 06</div>
+        <h3>AI-native discovery engines</h3>
+        <div class="by">Science · research</div>
+        <p>Scientific discovery still runs on a slow human loop. Open models can now propose hypotheses, design experiments, and read results. Build discovery engines for medicine, materials, and climate — open and reproducible, so breakthroughs belong to the commons, not a single lab's IP.</p>
+        <div class="ask">If you're closing the discovery loop in the open, apply.</div>
+        <span class="pill">Open science</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 07</div>
+        <h3>Proof-of-human trust layer</h3>
+        <div class="by">Trust · provenance</div>
+        <p>As agents flood the internet, we lose the ability to tell what's real. Build the open trust layer: proof-of-personhood, content provenance, and deepfake detection that's transparent and not owned by the same companies generating the synthetic content.</p>
+        <div class="ask">If you're rebuilding trust online, we'd love to hear from you.</div>
+        <span class="pill">Provenance · anti-deepfake</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 08</div>
+        <h3>Decentralized training & inference</h3>
+        <div class="by">Infra · compute</div>
+        <p>Compute is the chokepoint that keeps AI centralized. Build the networks that let open models be trained and served across many providers — community GPUs, verifiable inference, privacy-preserving compute — so no single cloud can hold open AI hostage.</p>
+        <div class="ask">If you're decentralizing the compute layer, apply.</div>
+        <span class="pill">Compute · verifiable inference</span>
+      </div>
+
+      <div class="rfs">
+        <div class="num">FRONTIER 09</div>
+        <h3>Community-governed AI</h3>
+        <div class="by">Governance · ownership</div>
+        <p>A model owned by everyone needs a way for everyone to steer it. Build the governance primitives — feedback, voting, data contribution, and reputation — that let a community genuinely own and evolve a model, without it collapsing into chaos or capture.</p>
+        <div class="ask">If you're designing how communities govern AI, we want to talk.</div>
+        <span class="pill">Governance · DAOs</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPLY / CTA -->
+<section id="apply">
+  <div class="wrap">
+    <div class="cta-band">
+      <p class="kicker" style="color:var(--accent-2)">Applications open · rolling</p>
+      <h2>This is the most important thing you could build.</h2>
+      <p>The next decade decides whether AGI is open or owned. Bring an idea from this page — or your own — on any open model. If you're building the open future, we'll fund you to win it.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href="#" class="btn">Start your application</a>
+        <a href="#frontiers" class="btn btn-ghost">Re-read the frontiers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>FAQ</h2>
+    <div style="margin-top:28px">
+      <details open>
+        <summary>Do I have to take SENT tokens?</summary>
+        <p>No. You can be backed with an investment or a grant in stablecoin or fiat, with SENT as an optional, additional upside that grows with your product's usage. Many teams will take both. The build-phase money is never gated behind a token lock-up.</p>
+      </details>
+      <details>
+        <summary>How is the SENT allocation decided?</summary>
+        <p>A portion of the SENT supply is reserved for open-source builders, and it's awarded on a usage basis: the more real, verified people use your product, the larger your share. Allocations are locked and vest over time, and only while your product stays live and beneficial — so the program rewards durable impact, not launch-day spikes.</p>
+      </details>
+      <details>
+        <summary>What is the token burn?</summary>
+        <p>As funded apps are used to help the world, a portion of SENT is permanently removed from supply (a "burn"). The idea is to tie the network's scarcity to real-world impact rather than speculation — the more these apps are genuinely used, the scarcer the token becomes for everyone. Exact burn mechanics and rates are part of the program design and subject to review; nothing here is a promise of token price or financial return.</p>
+      </details>
+      <details>
+        <summary>Do I have to build on Sentient's models?</summary>
+        <p>No — build on any open model you choose. The one rule is that it's open, because that's the whole point: software no one can take away from you. If you build on the Sentient stack — open-weight models, the ROMA agent framework, and OML rails — even better: you'll get deeper technical support and a larger share of ownership.</p>
+      </details>
+      <details>
+        <summary>Who can apply?</summary>
+        <p>Founders and teams anywhere in the world, at any stage — from an idea to an existing product. Both commercial startups and public-goods builders are welcome; the funding structure flexes to fit.</p>
+      </details>
+      <details>
+        <summary>Is this a security / investment offering?</summary>
+        <p>SENT rewards are compensation for delivered, open public-goods work — not an investment product, and with no promise of price appreciation. Recipients complete KYC, and some jurisdictions may be excluded. This page is informational only and not financial or legal advice.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand"><span class="logo"></span> Sentient Foundation</div>
+    <div>Open · Neutral · Yours</div>
+    <div>© 2026 Sentient Foundation</div>
+  </div>
+  <div class="wrap">
+    <p class="disc">This page is a draft concept for an internal positioning exercise. Figures, program terms, and token mechanics are illustrative and subject to design, legal review, and final approval. Nothing here is an offer of securities or financial advice.</p>
+  </div>
+</footer>
+
+</body>
+</html>
